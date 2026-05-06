@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DriveNow - Araç Kiralama</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+}
+
+/* LOADER */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #020617;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    flex-direction: column;
+}
+
+.loader-logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #38bdf8;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {opacity: .5;}
+    50% {opacity: 1;}
+    100% {opacity: .5;}
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: #020617;
+    border-bottom: 1px solid #1e293b;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav a {
+    margin-left: 20px;
+    color: #cbd5f5;
+    text-decoration: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #94a3b8;
+}
+
+/* FILTER */
+.filter {
+    text-align: center;
+    margin: 20px;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* CARS */
+.cars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: #020617;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card h3 {
+    margin-bottom: 5px;
+}
+
+.price {
+    color: #38bdf8;
+    font-size: 20px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #38bdf8;
+    color: black;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    <div class="loader-logo">DriveNow</div>
+    <p>Yükleniyor...</p>
+</div>
+
+<header>
+    <div class="logo">DriveNow</div>
+    <nav>
+        <a href="#">Ana Sayfa</a>
+        <a href="#">Araçlar</a>
+        <a href="#">İletişim</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Hayalindeki Arabayı Kirala</h1>
+    <p>En iyi fiyatlar, en iyi araçlar</p>
+</section>
+
+<div class="filter">
+    <select id="filter">
+        <option value="all">Tümü</option>
+        <option value="BMW">BMW</option>
+        <option value="Mercedes">Mercedes</option>
+        <option value="Audi">Audi</option>
+    </select>
+</div>
+
+<section class="cars" id="cars"></section>
+
+<footer>
+    © 2026 DriveNow - Tüm Hakları Saklıdır
+</footer>
+
+<script>
+const cars = [
+    {
+        brand: "BMW",
+        name: "BMW 3 Serisi",
+        price: 2500,
+        img: "https://images.unsplash.com/photo-1555215695-3004980ad54e"
+    },
+    {
+        brand: "Mercedes",
+        name: "Mercedes C200",
+        price: 2700,
+        img: "https://images.unsplash.com/photo-1549924231-f129b911e442"
+    },
+    {
+        brand: "Audi",
+        name: "Audi A4",
+        price: 2600,
+        img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2"
+    },
+    {
+        brand: "BMW",
+        name: "BMW X5",
+        price: 3500,
+        img: "https://images.unsplash.com/photo-1502877338535-766e1452684a"
+    }
+];
+
+const carsContainer = document.getElementById("cars");
+
+function renderCars(filter) {
+    carsContainer.innerHTML = "";
+    cars
+        .filter(car => filter === "all" || car.brand === filter)
+        .forEach(car => {
+            carsContainer.innerHTML += `
+                <div class="card">
+                    <img src="${car.img}" alt="">
+                    <div class="card-body">
+                        <h3>${car.name}</h3>
+                        <p>${car.brand}</p>
+                        <div class="price">${car.price}₺ / gün</div>
+                        <button>Kirala</button>
+                    </div>
+                </div>
+            `;
+        });
+}
+
+document.getElementById("filter").addEventListener("change", (e) => {
+    renderCars(e.target.value);
+});
+
+renderCars("all");
+
+// LOADER
+window.onload = () => {
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+    }, 1500);
+};
+</script>
+
+</body>
+</html>
